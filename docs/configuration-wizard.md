@@ -259,7 +259,27 @@ From that moment the middleware lets normal traffic through, and `/wizard/` retu
 
 ---
 
-## 5. Adding or changing a step
+## 5. Loading the configuration from a file
+
+`python manage.py load_grm_config <grm-config.json>` does steps 1–11 from a file, for a new installation. The file comes from the customization wizard of the GRM website (<https://grm-website.vercel.app>); a full example is in [`wizard/tests/fixtures/grm-config.json`](../src/wizard/tests/fixtures/grm-config.json). Code: [`wizard/config_loader.py`](../src/wizard/config_loader.py).
+
+| Option | Effect |
+|---|---|
+| `--dry-run` | Checks the file and rolls everything back |
+| `--replace` | Deletes the current configuration first. Refused if there are issues, citizens, government workers or facilitators, because the deletion would cascade to them |
+| `--country-level NAME` | Adds a level with this name above the first one |
+
+Everything runs in one transaction. If there is a problem, all problems are listed and nothing is written. Entries are linked by name. What is not a direct copy of the file:
+
+- **One top region.** `AdministrativeRegion` allows one row with no parent. If the file has several, the loader adds a level (`Country`, or `Pays` when the first language is French) and one region named after `project.country`.
+- **No regions in the file.** The regions section stays `in_progress` and the summary `not_started`, so the owner uploads the Excel file in step 3 and finishes the wizard. The country level is added here too, unless the first level already has a name such as *Country* or *Pays*.
+- **Statuses.** The dashboard uses `IssueStatus.objects.get(<flag>=True)`, so exactly one initial, open, final and rejected status is required. If a status has several flags, the first of rejected, initial, final, open counts. A status with no flag is loaded with a warning.
+- **Department of a category.** `IssueCategory` points at a department *at a level*. The lowest level of the department is used; assignment and escalation read only the department.
+- **Not in the database.** `branding` and `project.languages` are for the mobile apps and the `.env` file.
+
+---
+
+## 6. Adding or changing a step
 
 1. Add `<NAME>_CHOICE` / `<NAME>_DISPLAY` to [`constants.py`](../src/wizard/constants.py) and register them in `WIZARD_SECTION_CHOICES` and `MAP_WIZARD_SECTION`.
 2. Write a view extending `WizardFormView`, set `step_name`, and decorate it with `@register_wizard_step(<NAME>_CHOICE)`. The URL `wizard:setup_step_N` is generated for you.
@@ -271,7 +291,7 @@ Two things to watch: the seed migration and step 3's hardcoded `setup_step_3` ac
 
 ---
 
-## 6. File reference
+## 7. File reference
 
 | Concern | File |
 |---|---|
@@ -281,6 +301,7 @@ Two things to watch: the seed migration and step 3's hardcoded `setup_step_3` ac
 | Dynamic step routes | [`wizard/urls.py`](../src/wizard/urls.py) |
 | Step views, summary builder | [`wizard/views.py`](../src/wizard/views.py) |
 | Forms, formsets, defaults, validation | [`wizard/forms.py`](../src/wizard/forms.py) |
+| Loading from a JSON file | [`wizard/config_loader.py`](../src/wizard/config_loader.py), [`load_grm_config.py`](../src/wizard/management/commands/load_grm_config.py) |
 | Excel region import | [`wizard/utils.py`](../src/wizard/utils.py) |
 | Access gating, cache disabling | [`wizard/middleware.py`](../src/wizard/middleware.py) |
 | Shell page, timeline, PDF export | [`wizard/templates/wizard/`](../src/wizard/templates/wizard) |
