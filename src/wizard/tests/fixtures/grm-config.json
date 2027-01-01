@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Rural Roads and Water Project",
+    "description": "Builds and repairs rural roads and village water points. The GRM receives complaints from people affected by the works.",
+    "country": "Republic of Sanara (invented example)",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "backend_url": "",
+    "regions_from_file": false
+  },
+  "branding": {
+    "app_name": "Sanara GRM",
+    "primary_color": "#0f5c55",
+    "organization": "Project Implementation Unit"
+  },
+  "administrative_levels": [
+    {
+      "name": "Region"
+    },
+    {
+      "name": "District"
+    },
+    {
+      "name": "Village"
+    }
+  ],
+  "administrative_regions": [
+    {
+      "name": "North Region",
+      "level": "Region",
+      "parent": null
+    },
+    {
+      "name": "South Region",
+      "level": "Region",
+      "parent": null
+    },
+    {
+      "name": "Amara District",
+      "level": "District",
+      "parent": "North Region"
+    },
+    {
+      "name": "Belo District",
+      "level": "District",
+      "parent": "North Region"
+    },
+    {
+      "name": "Coro District",
+      "level": "District",
+      "parent": "South Region"
+    },
+    {
+      "name": "Dima Village",
+      "level": "Village",
+      "parent": "Amara District"
+    },
+    {
+      "name": "Eto Village",
+      "level": "Village",
+      "parent": "Amara District"
+    },
+    {
+      "name": "Fara Village",
+      "level": "Village",
+      "parent": "Coro District"
+    }
+  ],
+  "departments": [
+    {
+      "name": "Works and Engineering",
+      "administrative_levels": [
+        "Region",
+        "District"
+      ]
+    },
+    {
+      "name": "Water Directorate",
+      "administrative_levels": [
+        "District"
+      ]
+    },
+    {
+      "name": "Social Safeguards",
+      "administrative_levels": [
+        "Region"
+      ]
+    },
+    {
+      "name": "Project Coordination",
+      "administrative_levels": [
+        "Region"
+      ]
+    }
+  ],
+  "issue_types": [
+    {
+      "name": "Complaint",
+      "sub_types": [
+        "Works",
+        "Water",
+        "Land and compensation",
+        "Conduct of staff"
+      ]
+    },
+    {
+      "name": "Request for information",
+      "sub_types": [
+        "About the project"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "Damage caused by road works",
+      "abbreviation": "ROAD",
+      "issue_type": "Complaint",
+      "sub_type": "Works",
+      "department": "Works and Engineering",
+      "appeal_department": "Project Coordination",
+      "escalation_department": "",
+      "confidentiality_level": "low",
+      "redirection_protocol": "fewer_issues"
+    },
+    {
+      "name": "Water point not working",
+      "abbreviation": "WATER",
+      "issue_type": "Complaint",
+      "sub_type": "Water",
+      "department": "Water Directorate",
+      "appeal_department": "Project Coordination",
+      "escalation_department": "",
+      "confidentiality_level": "low",
+      "redirection_protocol": "fewer_issues"
+    },
+    {
+      "name": "Land taken or compensation not paid",
+      "abbreviation": "LAND",
+      "issue_type": "Complaint",
+      "sub_type": "Land and compensation",
+      "department": "Social Safeguards",
+      "appeal_department": "Project Coordination",
+      "escalation_department": "",
+      "confidentiality_level": "low",
+      "redirection_protocol": "department_head"
+    },
+    {
+      "name": "Abuse or harassment by project staff",
+      "abbreviation": "SEA",
+      "issue_type": "Complaint",
+      "sub_type": "Conduct of staff",
+      "department": "Social Safeguards",
+      "appeal_department": "Project Coordination",
+      "escalation_department": "",
+      "confidentiality_level": "anonymous",
+      "redirection_protocol": "department_head"
+    },
+    {
+      "name": "Question about the project",
+      "abbreviation": "INFO",
+      "issue_type": "Request for information",
+      "sub_type": "About the project",
+      "department": "Project Coordination",
+      "appeal_department": "",
+      "escalation_department": "",
+      "confidentiality_level": "low",
+      "redirection_protocol": "fewer_issues"
+    }
+  ],
+  "statuses": [
+    {
+      "name": "Open",
+      "threshold_days": 2,
+      "threshold_days_to_escalate": 5,
+      "initial": true,
+      "final": false,
+      "rejected": false,
+      "open": true
+    },
+    {
+      "name": "In progress",
+      "threshold_days": 10,
+      "threshold_days_to_escalate": 15,
+      "initial": false,
+      "final": false,
+      "rejected": false,
+      "open": true
+    },
+    {
+      "name": "Resolved",
+      "threshold_days": 1,
+      "threshold_days_to_escalate": null,
+      "initial": false,
+      "final": true,
+      "rejected": false,
+      "open": false
+    },
+    {
+      "name": "Rejected",
+      "threshold_days": 1,
+      "threshold_days_to_escalate": null,
+      "initial": false,
+      "final": true,
+      "rejected": true,
+      "open": false
+    }
+  ],
+  "citizen_age_groups": [
+    {
+      "name": "Under 18"
+    },
+    {
+      "name": "18–35"
+    },
+    {
+      "name": "36–60"
+    },
+    {
+      "name": "Over 60"
+    }
+  ],
+  "citizen_groups": [
+    {
+      "name": "Women",
+      "type": "citizen_group"
+    },
+    {
+      "name": "Youth",
+      "type": "citizen_group"
+    },
+    {
+      "name": "People with disabilities",
+      "type": "citizen_group"
+    },
+    {
+      "name": "Farmers",
+      "type": "citizen_group_2"
+    },
+    {
+      "name": "Traders",
+      "type": "citizen_group_2"
+    }
+  ],
+  "components": [
+    {
+      "name": "Rural roads",
+      "description": "Building and repair of rural roads.",
+      "sub_components": [
+        {
+          "name": "New roads",
+          "description": "Construction of new road sections."
+        },
+        {
+          "name": "Road repair",
+          "description": "Repair and maintenance of existing roads."
+        }
+      ]
+    },
+    {
+      "name": "Village water",
+      "description": "Water points and small water networks in villages.",
+      "sub_components": []
+    }
+  ]
+}
